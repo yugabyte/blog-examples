@@ -1,0 +1,78 @@
+version: "3.9"
+
+services:
+  rag-n8n:
+    image: n8nio/n8n:latest
+    container_name: rag-n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_BASIC_AUTH_USER=admin
+      - N8N_BASIC_AUTH_PASSWORD=admin # Change this
+      - N8N_BASIC_AUTH_ACTIVE=true
+      - N8N_PORT=5678
+      - N8N_HOST=localhost
+      - GENERIC_TIMEZONE=Europe/London
+      - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=false
+      - NODE_OPTIONS=--max-old-space-size=4096
+      - N8N_RUNNERS_ENABLED=true
+
+    volumes:
+      - rag-n8n_data:/home/node/.n8n
+
+  # First YugabyteDB node, which we're pretending is in the US
+  rag-yugabytedb-1:
+    image: yugabytedb/yugabyte:latest
+    container_name: rag-yugabytedb-1
+    command: >
+      bash -c "
+      /home/yugabyte/bin/yugabyted start \
+        --daemon=false \
+        --base_dir=/home/yugabyte/var \
+        --advertise_address=rag-yugabytedb-1 \
+        --cloud_location=aws.us-east-1.us-east-1a \
+        --fault_tolerance=region
+      /home/yugabyte/bin/yugabyted configure data_placement \
+        --base_dir=/home/yugabyte/var \
+        --fault_tolerance=region \
+        --rf=1
+      "
+    restart: unless-stopped
+    ports:
+      - "5433:5433"   # YSQL
+      - "9042:9042"   # YCQL
+      - "7001:7000"   # Master admin UI, port 7000 is used on MacOS so remap to 7001
+      - "9001:9000"   # TServer admin UI
+    volumes:
+      - rag-yugabytedb-1_data:/home/yugabyte/var
+
+  # Second YugabyteDB node, which we're pretending is in the EU
+  rag-yugabytedb-2:
+    image: yugabytedb/yugabyte:latest
+    container_name: rag-yugabytedb-2
+    command: >
+      bash -c "
+      /home/yugabyte/bin/yugabyted start \
+        --daemon=false \
+        --base_dir=/home/yugabyte/var \
+        --advertise_address=rag-yugabytedb-2 \
+        --join=rag-yugabytedb-1 \
+        --cloud_location=aws.eu-central-1.eu-central-1a \
+        --fault_tolerance=region
+      "
+    restart: unless-stopped
+    ports:
+      - "5434:5433"   # YSQL
+      - "9043:9042"   # YCQL
+      - "7002:7000"   # Master admin UI, port 7000 is used on MacOS so remap to 7001
+      - "9002:9000"   # TServer admin UI
+    volumes:
+      - rag-yugabytedb-2_data:/home/yugabyte/var
+    depends_on:
+      - rag-yugabytedb-1
+
+volumes:
+  rag-n8n_data:
+  rag-yugabytedb-1_data:
+  rag-yugabytedb-2_data:

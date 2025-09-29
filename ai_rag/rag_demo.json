@@ -1,0 +1,743 @@
+{
+  "name": "RAG demo",
+  "nodes": [
+    {
+      "parameters": {
+        "textSplittingMode": "custom",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        1216,
+        1200
+      ],
+      "id": "e8dcdc71-e707-48b8-8ef4-0079a93eb1d9",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": {
+        "chunkOverlap": 100,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        1216,
+        1376
+      ],
+      "id": "e5240c5f-30a2-4cd5-86f1-cf9ef1f57feb",
+      "name": "Recursive Character Text Splitter"
+    },
+    {
+      "parameters": {
+        "content": "## Shared\n## models and\n## tools",
+        "height": 464,
+        "width": 2304
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        848,
+        1104
+      ],
+      "typeVersion": 1,
+      "id": "6ad29977-a889-4068-a581-98ec499fb815",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Refresh Adventures of Sherlock Holmes vectors",
+        "height": 288,
+        "width": 960,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        432,
+        304
+      ],
+      "typeVersion": 1,
+      "id": "4b9d5526-0197-4862-9c30-b9bad6abc341",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        128,
+        112
+      ],
+      "id": "ab0bdc75-86c7-40ce-9824-7f628be9d03d",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "options": {
+          "responseMode": "responseNodes"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        1664,
+        384
+      ],
+      "id": "3559eca7-0438-4327-ab67-d25abd135c9d",
+      "name": "When chat message received",
+      "webhookId": "286ab1fe-25b8-400e-972b-b9912abd747b"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "claude-3-5-haiku-20241022",
+          "mode": "list",
+          "cachedResultName": "Claude Haiku 3.5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        2032,
+        1200
+      ],
+      "id": "f0f0d973-550c-4660-877b-505d6060e86d",
+      "name": "Anthropic Chat Model"
+    },
+    {
+      "parameters": {
+        "content": "## Refresh Return of Sherlock Holmes vectors",
+        "height": 288,
+        "width": 1056,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        704
+      ],
+      "typeVersion": 1,
+      "id": "2138ec80-9e39-4625-9dfe-d36d5d753bc1",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": "vectors",
+        "options": {
+          "collection": {
+            "values": {
+              "useCollection": true,
+              "collectionName": "adventures",
+              "collectionTableName": "vectors_collections"
+            }
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePGVector",
+      "typeVersion": 1.3,
+      "position": [
+        1072,
+        384
+      ],
+      "id": "b81ae932-49fe-466e-9838-cd1ce860e95e",
+      "name": "Insert first novel vectors into YugabyteDB",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "url": "https://gutenberg.org/cache/epub/108/pg108.txt",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        528,
+        784
+      ],
+      "id": "8c455b8e-0967-4964-adce-896e815c38d8",
+      "name": "Download second novel from Project Gutenberg",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "url": "https://www.gutenberg.org/cache/epub/1661/pg1661.txt",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        896,
+        384
+      ],
+      "id": "d5d4216d-6341-404f-b04e-f66c7fb5830d",
+      "name": "Download first novel from Project Gutenberg",
+      "retryOnFail": false,
+      "maxTries": 2
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": "vectors",
+        "options": {
+          "collection": {
+            "values": {
+              "useCollection": true,
+              "collectionName": "return",
+              "collectionTableName": "vectors_collections"
+            }
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePGVector",
+      "typeVersion": 1.3,
+      "position": [
+        736,
+        784
+      ],
+      "id": "a738a73c-a4a7-4b61-b4d0-2502e142c10e",
+      "name": "Insert second novel vectors into YugabyteDB",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "/* Remove all tables and other user objects */\nDROP SCHEMA public CASCADE;\nCREATE SCHEMA public;\n\n/* Ensure the pgvector extension is installed */\nCREATE EXTENSION IF NOT EXISTS vector;\n\n/* Create parent vectors table\n   Partitions beneath this are created later, one\n   per tablespace\n*/\nCREATE TABLE vectors (\n  id UUID DEFAULT gen_random_uuid(),\n  text TEXT,\n  metadata JSONB,\n  embedding VECTOR,\n  collection_id UUID,\n  PRIMARY KEY (id, collection_id)\n) PARTITION BY LIST (collection_id);\n\n/* Create collections table\n   This separates vectors in a single table with\n   a collection / label\n*/\nCREATE TABLE vectors_collections (\n  uuid UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  name TEXT UNIQUE,\n  cmetadata JSONB\n);",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        144,
+        384
+      ],
+      "id": "7dd533fd-4493-4ac1-b3e8-259c1b729eb9",
+      "name": "Configure vector database",
+      "executeOnce": true,
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO vectors_collections (name, uuid) VALUES ('adventures', '00000000-0000-0000-0000-000000000000')\n  ON CONFLICT (uuid)\n  DO NOTHING;\n\nCREATE TABLE vectors_adventures\n  PARTITION OF vectors\n  FOR VALUES IN ('00000000-0000-0000-0000-000000000000')\n  TABLESPACE useast;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        704,
+        384
+      ],
+      "id": "291e2dd0-60f6-4d60-8a52-39637e3e9771",
+      "name": "Configure first novel vectors table",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO vectors_collections (name, uuid)\n  VALUES ('return', '00000000-0000-0000-0000-000000000001')\n  ON CONFLICT (uuid)\n  DO NOTHING;\n\nCREATE TABLE vectors_return\n  PARTITION OF vectors\n  FOR VALUES IN ('00000000-0000-0000-0000-000000000001')\n  TABLESPACE eucentral;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        320,
+        784
+      ],
+      "id": "c3acbae4-b41b-4057-b1dd-2af8060f715f",
+      "name": "Configure second novel vectors table",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "/* Create tablespaces\n   This may fail if they already exist (as they are not\n   within the re-created public schema), and that's ok\n*/\nCREATE TABLESPACE useast\n  WITH (replica_placement='{\"num_replicas\": 1, \"placement_blocks\": [\n    {\"cloud\":\"aws\",\"region\":\"us-east-1\",\"zone\":\"us-east-1a\",\"min_num_replicas\":1}]}'\n  );\n",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": ""
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        512,
+        384
+      ],
+      "id": "ba178839-4e49-417e-9616-d0ecc0ddd71a",
+      "name": "Create tablespace for first novel",
+      "executeOnce": true,
+      "alwaysOutputData": false,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "/* Create tablespace\n   This may fail if it already exists (as they are not\n   within the re-created public schema), and that's ok\n*/\nCREATE TABLESPACE eucentral\n  WITH (replica_placement='{\"num_replicas\": 1, \"placement_blocks\": [\n    {\"cloud\":\"aws\",\"region\":\"eu-central-1\",\"zone\":\"eu-central-1a\",\"min_num_replicas\":1}]}'\n  );\n",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": ""
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        80,
+        784
+      ],
+      "id": "c4a77d6e-ea8d-4038-b4a1-a36acf5a5c1a",
+      "name": "Create tablespace for second novel",
+      "executeOnce": true,
+      "alwaysOutputData": false,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Retrieve vectors related to novels",
+        "tableName": "vectors",
+        "topK": 5,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePGVector",
+      "typeVersion": 1.3,
+      "position": [
+        1696,
+        1200
+      ],
+      "id": "38d54ac5-0d8d-4ed7-90bd-d7fed9d64494",
+      "name": "All vectors database"
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Retrieve vectors related to the first novel",
+        "tableName": "vectors_adventures",
+        "topK": 5,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePGVector",
+      "typeVersion": 1.3,
+      "position": [
+        2272,
+        1200
+      ],
+      "id": "3d6ecced-1bc9-4666-bb0f-da3e60859cd6",
+      "name": "First novel vectors database"
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Retrieve vectors related to the second novel",
+        "tableName": "vectors_return",
+        "topK": 5,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePGVector",
+      "typeVersion": 1.3,
+      "position": [
+        2848,
+        1200
+      ],
+      "id": "67526751-c4c6-48e4-b8b7-680e3596ceec",
+      "name": "Second novel vectors database"
+    },
+    {
+      "parameters": {
+        "content": "## Global (reads both novels)",
+        "height": 288,
+        "width": 448,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1552,
+        704
+      ],
+      "typeVersion": 1,
+      "id": "d60962e9-357d-48d8-b169-c49f5b16f743",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a helpful assistant with knowledge of Sherlock Holmes novels. You must use vector database search tools to retrieve information from the novels to inform your answers.",
+          "maxIterations": 5
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        1632,
+        784
+      ],
+      "id": "57fab5a6-5781-48c4-a5ec-1107579df819",
+      "name": "Global AI agent"
+    },
+    {
+      "parameters": {
+        "content": "## USA (reads first novel)",
+        "height": 288,
+        "width": 448,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2128,
+        704
+      ],
+      "typeVersion": 1,
+      "id": "4d95fc91-eb8c-494d-8bf2-81c8c0f3ee4a",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "## Europe (reads second novel)",
+        "height": 288,
+        "width": 448,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2704,
+        704
+      ],
+      "typeVersion": 1,
+      "id": "23b814b0-1f01-4cf9-9516-a6548b2f7564",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "## 1. Knowledge chunking, embedding, vectorisation",
+        "height": 592,
+        "width": 352,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "92b99be0-7c84-4764-8f89-f73f7b59b042",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "## 2. AI agent with geo-partitioned Retrieval Augmented Generation",
+        "height": 592,
+        "width": 352,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1552,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "c5328436-cd4e-4c89-9494-0ef63af0677b",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "model": "mxbai-embed-large:latest"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOllama",
+      "typeVersion": 1,
+      "position": [
+        1072,
+        1200
+      ],
+      "id": "a4be9756-6e1d-4258-83ff-a86365742e82",
+      "name": "Embeddings Ollama RAG"
+    },
+    {
+      "parameters": {
+        "model": "mxbai-embed-large:latest"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOllama",
+      "typeVersion": 1,
+      "position": [
+        2272,
+        1392
+      ],
+      "id": "62d7382e-2544-4b7b-9e29-ff02194f451a",
+      "name": "Embeddings Ollama Agents"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a helpful assistant with knowledge of Sherlock Holmes novels. You must use vector database search tools to retrieve information from the novels to inform your answers.",
+          "maxIterations": 5
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        2784,
+        784
+      ],
+      "id": "3ece8432-34a9-4cf1-940a-0a022ffcb68f",
+      "name": "Europe AI agent"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a helpful assistant with knowledge of Sherlock Holmes novels. You must use vector database search tools to retrieve information from the novels to inform your answers.",
+          "maxIterations": 5
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        2208,
+        784
+      ],
+      "id": "a2feb0dd-0674-4f0b-984d-3c16b8088ef7",
+      "name": "USA AI agent"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Insert first novel vectors into YugabyteDB",
+            "type": "ai_document",
+            "index": 0
+          },
+          {
+            "node": "Insert second novel vectors into YugabyteDB",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recursive Character Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Configure vector database",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "USA AI agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Global AI agent",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "USA AI agent",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Europe AI agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download second novel from Project Gutenberg": {
+      "main": [
+        [
+          {
+            "node": "Insert second novel vectors into YugabyteDB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download first novel from Project Gutenberg": {
+      "main": [
+        [
+          {
+            "node": "Insert first novel vectors into YugabyteDB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configure first novel vectors table": {
+      "main": [
+        [
+          {
+            "node": "Download first novel from Project Gutenberg",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configure second novel vectors table": {
+      "main": [
+        [
+          {
+            "node": "Download second novel from Project Gutenberg",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configure vector database": {
+      "main": [
+        [
+          {
+            "node": "Create tablespace for first novel",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create tablespace for second novel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create tablespace for first novel": {
+      "main": [
+        [
+          {
+            "node": "Configure first novel vectors table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create tablespace for second novel": {
+      "main": [
+        [
+          {
+            "node": "Configure second novel vectors table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All vectors database": {
+      "ai_tool": [
+        [
+          {
+            "node": "Global AI agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Second novel vectors database": {
+      "ai_tool": [
+        [
+          {
+            "node": "Europe AI agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "First novel vectors database": {
+      "ai_tool": [
+        [
+          {
+            "node": "USA AI agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Ollama RAG": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Insert first novel vectors into YugabyteDB",
+            "type": "ai_embedding",
+            "index": 0
+          },
+          {
+            "node": "Insert second novel vectors into YugabyteDB",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Ollama Agents": {
+      "ai_embedding": [
+        [
+          {
+            "node": "First novel vectors database",
+            "type": "ai_embedding",
+            "index": 0
+          },
+          {
+            "node": "All vectors database",
+            "type": "ai_embedding",
+            "index": 0
+          },
+          {
+            "node": "Second novel vectors database",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "4290e54e-c9b1-42ba-afdc-71d8c85f8f65",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3f27a7d93f9a8244d2d4ef5d6d55798582fda0857db50fccd5767a7541ea77c9"
+  },
+  "id": "1WiBrijYoeMmo0ZR",
+  "tags": []
+}
