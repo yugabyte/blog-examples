@@ -1,0 +1,477 @@
+{
+  "name": "RAG intro",
+  "nodes": [
+    {
+      "parameters": {
+        "textSplittingMode": "custom",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        1216,
+        1200
+      ],
+      "id": "22fd2c89-a784-48e6-a47a-4cc075029e77",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": {
+        "chunkOverlap": 100,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        1216,
+        1376
+      ],
+      "id": "de811424-7024-4640-9a73-f7385ebad7b3",
+      "name": "Recursive Character Text Splitter"
+    },
+    {
+      "parameters": {
+        "content": "## Shared\n## models and\n## tools",
+        "height": 432,
+        "width": 1344
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        848,
+        1104
+      ],
+      "typeVersion": 1,
+      "id": "ceacdfb7-8319-41f0-aff9-8dbedc93fc8c",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Refresh Adventures of Sherlock Holmes vectors",
+        "height": 288,
+        "width": 672,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        752,
+        352
+      ],
+      "typeVersion": 1,
+      "id": "94db14e4-2e48-47dc-95ca-fab4b4c0afb5",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        448,
+        432
+      ],
+      "id": "1c80ea19-d7b5-493a-a2b8-05822996a520",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "options": {
+          "responseMode": "responseNodes"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        1616,
+        736
+      ],
+      "id": "a5a44c6b-390c-48ca-937c-781ed2407ec9",
+      "name": "When chat message received",
+      "webhookId": "cc65066c-ae3b-4c5b-b90f-9e22076ae9c5"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "claude-3-5-haiku-20241022",
+          "mode": "list",
+          "cachedResultName": "Claude Haiku 3.5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        1744,
+        1200
+      ],
+      "id": "be3869ca-e139-4548-a55d-4f1e24883208",
+      "name": "Anthropic Chat Model",
+      "credentials": {
+        "anthropicApi": {
+          "id": "296VFOieRQsPW4sb",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Refresh Return of Sherlock Holmes vectors",
+        "height": 288,
+        "width": 752,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        320,
+        704
+      ],
+      "typeVersion": 1,
+      "id": "c8fe11e3-fdbf-4a9b-a5b9-e6a3c6a91ed4",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": "vectors",
+        "options": {
+          "collection": {
+            "values": {
+              "useCollection": true,
+              "collectionName": "adventures",
+              "collectionTableName": "vectors_collections"
+            }
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePGVector",
+      "typeVersion": 1.3,
+      "position": [
+        1072,
+        432
+      ],
+      "id": "b570f2a9-b178-438d-a9c9-8934ad14aa05",
+      "name": "Insert first novel vectors into YugabyteDB",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "postgres": {
+          "id": "ftIrWtgRYr9ibY6l",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://gutenberg.org/cache/epub/108/pg108.txt",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        528,
+        784
+      ],
+      "id": "5c74939d-b453-41e8-a4d0-04dc4a0f2b4b",
+      "name": "Download second novel from Project Gutenberg",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "url": "https://www.gutenberg.org/cache/epub/1661/pg1661.txt",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        896,
+        432
+      ],
+      "id": "0bb98efd-5d7e-4151-b7f4-b65535b9f2f4",
+      "name": "Download first novel from Project Gutenberg",
+      "retryOnFail": false,
+      "maxTries": 2
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": "vectors",
+        "options": {
+          "collection": {
+            "values": {
+              "useCollection": true,
+              "collectionName": "return",
+              "collectionTableName": "vectors_collections"
+            }
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePGVector",
+      "typeVersion": 1.3,
+      "position": [
+        720,
+        784
+      ],
+      "id": "c8b700ba-f006-43aa-acdc-c532931dee21",
+      "name": "Insert second novel vectors into YugabyteDB",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "postgres": {
+          "id": "ftIrWtgRYr9ibY6l",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a helpful assistant with knowledge of Sherlock Holmes novels. You must use vector database search tools to retrieve information from the novels to inform your answers.",
+          "maxIterations": 5
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        1840,
+        736
+      ],
+      "id": "85e745ea-8ad7-4dde-8371-f6db77750c38",
+      "name": "Global AI agent"
+    },
+    {
+      "parameters": {
+        "content": "## 1. Knowledge chunking, embedding, vectorisation",
+        "height": 320,
+        "width": 352,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        320,
+        320
+      ],
+      "typeVersion": 1,
+      "id": "4f9f0bdd-2510-4e29-952b-eee135cab2e1",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "## 2. AI agent with geo-partitioned Retrieval Augmented Generation",
+        "height": 384,
+        "width": 656,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1536,
+        608
+      ],
+      "typeVersion": 1,
+      "id": "4534d1b0-bd05-4c61-98a1-4dc484853d35",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "model": "mxbai-embed-large:latest"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOllama",
+      "typeVersion": 1,
+      "position": [
+        1072,
+        1200
+      ],
+      "id": "9fd0b0a1-39f4-4098-8ee2-574ecb5cdb58",
+      "name": "Embeddings Ollama RAG",
+      "credentials": {
+        "ollamaApi": {
+          "id": "T09IezgP0vW6TJKG",
+          "name": "Ollama account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "mxbai-embed-large:latest"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOllama",
+      "typeVersion": 1,
+      "position": [
+        1904,
+        1376
+      ],
+      "id": "5c7a066e-700f-44dd-a706-c66488388e90",
+      "name": "Embeddings Ollama Agents",
+      "credentials": {
+        "ollamaApi": {
+          "id": "T09IezgP0vW6TJKG",
+          "name": "Ollama account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Retrieve vectors related to novels",
+        "tableName": "vectors",
+        "topK": 5,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePGVector",
+      "typeVersion": 1.3,
+      "position": [
+        1904,
+        1200
+      ],
+      "id": "b346e600-5749-4f7c-80c2-9fb5cb607190",
+      "name": "Vector database",
+      "credentials": {
+        "postgres": {
+          "id": "ftIrWtgRYr9ibY6l",
+          "name": "Postgres account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Insert first novel vectors into YugabyteDB",
+            "type": "ai_document",
+            "index": 0
+          },
+          {
+            "node": "Insert second novel vectors into YugabyteDB",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recursive Character Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Download first novel from Project Gutenberg",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Download second novel from Project Gutenberg",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Global AI agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Global AI agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download second novel from Project Gutenberg": {
+      "main": [
+        [
+          {
+            "node": "Insert second novel vectors into YugabyteDB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download first novel from Project Gutenberg": {
+      "main": [
+        [
+          {
+            "node": "Insert first novel vectors into YugabyteDB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Ollama RAG": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Insert first novel vectors into YugabyteDB",
+            "type": "ai_embedding",
+            "index": 0
+          },
+          {
+            "node": "Insert second novel vectors into YugabyteDB",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Ollama Agents": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Vector database",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vector database": {
+      "ai_tool": [
+        [
+          {
+            "node": "Global AI agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "347b58b8-e45d-444b-aee4-626d0a765851",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3f27a7d93f9a8244d2d4ef5d6d55798582fda0857db50fccd5767a7541ea77c9"
+  },
+  "id": "axfpIksTBselBmsl",
+  "tags": []
+}
